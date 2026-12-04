@@ -249,3 +249,25 @@
 		transition: none;
 	}
 }
+
+/* Corrección de visibilidad en teléfonos */
+@media (max-width: 700px) {
+	.projects-section .project-card.reveal,
+	.projects-section .project-card {
+		opacity: 1 !important;
+		visibility: visible !important;
+		transform: none !important;
+		animation: none !important;
+	}
+
+	.projects-section .projects-grid {
+		opacity: 1 !important;
+		visibility: visible !important;
+	}
+
+	.projects-section .project-image,
+	.projects-section .project-content {
+		visibility: visible !important;
+		opacity: 1 !important;
+	}
+}
