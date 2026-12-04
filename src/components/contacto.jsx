@@ -1,215 +1,161 @@
-import './style/contacto.css'
-import { useState } from 'react';
+import { createElement, useState } from 'react';
 import emailjs from '@emailjs/browser';
+import { FaEnvelope, FaGithub, FaLinkedin, FaPhone } from 'react-icons/fa';
+import './style/contacto.css';
+
+const enlacesContacto = [
+	{
+		label: 'Email',
+		href: 'mailto:andresppemma@gmail.com',
+		Icon: FaEnvelope,
+	},
+	{
+		label: 'Teléfono',
+		href: 'tel:+573127743932',
+		Icon: FaPhone,
+	},
+	{
+		label: 'LinkedIn',
+		href: 'https://www.linkedin.com/in/andres-castro-b64271255/',
+		Icon: FaLinkedin,
+	},
+	{
+		label: 'GitHub',
+		href: 'https://github.com/elcasti04',
+		Icon: FaGithub,
+	},
+];
 
 export const Contacto = () => {
-	const [form, setForm] = useState({
-		name: '',
-		email: '',
-		message: '',
-	});
+	const [form, setForm] = useState({ name: '', email: '', message: '' });
+	const [mensajeModal, setMensajeModal] = useState('');
 
-	const handleChange = (e) => {
-		setForm({
-			...form,
-			[e.target.name]: e.target.value,
-		});
-	};
-
-	const handleSubmit = (e) => {
-		e.preventDefault();
-
+	const mostrarMensaje = (mensaje) => {
+		setMensajeModal(mensaje);
 		const modalElement = document.getElementById('dialogo-mensaje');
-		let modal = null;
+		const Modal = window.bootstrap?.Modal;
 
-		if (window.bootstrap && modalElement) {
-			const modal = new window.bootstrap.Modal(modalElement);
-			modal?.show();
+		if (!modalElement || !Modal) {
+			console.error('No se pudo abrir el modal de contacto.');
+			return;
 		}
 
-		if (form.name && form.email && form.message) {
-			emailjs
-				.send('service_4l0rdvp', 'template_kdtysec', form, 'jxVCfyca7qoNr7htn')
-				.then(
-					(response) => {
-						console.log('SUCCESS!', response.status, response.text);
-						setForm({ name: '', email: '', message: '' });
-						modal.show();
-					},
-					(error) => {
-						console.error('FAILED...', error);
-						modal.show();
-					},
-				);
-		} else {
-			console.warn('Completa todos los campos');
-			modal.show();
+		Modal.getOrCreateInstance(modalElement).show();
+	};
+
+	const handleChange = (event) => {
+		setForm((actual) => ({
+			...actual,
+			[event.target.name]: event.target.value,
+		}));
+	};
+
+	const handleSubmit = async (event) => {
+		event.preventDefault();
+
+		if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+			mostrarMensaje('Completa todos los campos antes de enviar el mensaje.');
+			return;
+		}
+
+		try {
+			await emailjs.send(
+				'service_4l0rdvp',
+				'template_kdtysec',
+				form,
+				'jxVCfyca7qoNr7htn',
+			);
+			setForm({ name: '', email: '', message: '' });
+			mostrarMensaje('Gracias por escribirme. Pronto responderé tu mensaje.');
+		} catch (error) {
+			console.error('No se pudo enviar el mensaje de contacto.', error);
+			mostrarMensaje('No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.');
 		}
 	};
 
 	return (
-		<div id="contacto">
-      <main 
-    style={{minHeight:'95vh'}}
-    
-    className="contacto-section container-fluid d-flex flex-column align-items-center text-center py-5">
-			<h2 className="mb-5">Contacto</h2>
-
-			{/* LINKS */}
-			<div className="row w-100 justify-content-center mb-4">
-				<ul className="d-flex flex-wrap justify-content-center gap-3 list-unstyled">
-					<li>
-						<a
-							href="mailto:andresppemma@gmail.com"
-							target="_blank"
-							className="btn btn-outline-primary"
-						>
-							<img
-								width="30"
-								src="https://img.icons8.com/ios/50/mail.png"
-								alt="mail"
-								className="me-2"
-							/>
-							Email
-						</a>
-					</li>
-
-					<li>
-						<a
-							href="tel:+573127743932"
-							target="_blank"
-							className="btn btn-outline-primary"
-						>
-							<img
-								width="30"
-								src="https://img.icons8.com/ios/50/phone--v1.png"
-								alt="phone"
-								className="me-2"
-							/>
-							Teléfono
-						</a>
-					</li>
-
-					<li>
-						<a
-							href="https://www.linkedin.com/in/andres-castro-b64271255/"
-							target="_blank"
-							className="btn btn-outline-primary"
-						>
-							<img
-								width="30"
-								src="https://img.icons8.com/ios/50/linkedin.png"
-								alt="linkedin"
-								className="me-2"
-							/>
-							LinkedIn
-						</a>
-					</li>
-					<li>
-						<a
-							href="https://github.com/elcasti04"
-							target="_blank"
-							className="btn btn-outline-primary"
-						>
-							<img
-								width="30"
-								src="https://img.icons8.com/glyph-neue/64/github.png"
-								alt="gitHub"
-								className="me-2"
-							/>
-							GitHub
-						</a>
-					</li>
+		<section id="contacto" className="contact-section">
+			<div className="contact-container">
+				<h2 className="section-title reveal">Contacto</h2>
+				<ul className="contact-links reveal">
+					{enlacesContacto.map(({ label, href, Icon }) => (
+						<li key={label}>
+							<a
+								className="contact-link"
+								href={href}
+								target={href.startsWith('http') ? '_blank' : undefined}
+								rel={href.startsWith('http') ? 'noreferrer' : undefined}
+							>
+								{createElement(Icon, { 'aria-hidden': true })}
+								{label}
+							</a>
+						</li>
+					))}
 				</ul>
-			</div>
-			
 
-			{/* FORMULARIO */}
-			<div className="col-12 col-md-6">
-				<form onSubmit={handleSubmit} className="p-4 border rounded">
-					<h2 className="mb-4">Ponte en contacto conmigo</h2>
-					<strong className="disponible text-primary">Disponible para trabajo remoto</strong>
-					<div className="mb-3 text-start">
-						<label className="form-label">
-							<strong>Nombre:</strong>
-						</label>
-						<input
-							name="name"
-							className="form-control"
-							type="text"
-							placeholder="Tu nombre"
-							value={form.name}
-							onChange={handleChange}
-						/>
-					</div>
-
-					<div className="mb-3 text-start">
-						<label className="form-label">
-							<strong>Email:</strong>
-						</label>
-						<input
-							name="email"
-							className="form-control"
-							type="email"
-							placeholder="tu-email@ejemplo.com"
-							value={form.email}
-							onChange={handleChange}
-						/>
-					</div>
-
-					<div className="mb-3 text-start">
-						<label className="form-label">
-							<strong>Mensaje:</strong>
-						</label>
-						<textarea
-							name="message"
-							className="form-control"
-							rows="4"
-							placeholder="Escribe tu mensaje..."
-							value={form.message}
-							onChange={handleChange}
-						/>
-					</div>
-
-					<div className="d-grid">
-						<button type="submit" className="btn btn-primary btn-lg">
-							Enviar
-						</button>
-					</div>
+				<form className="contact-form reveal" onSubmit={handleSubmit}>
+					<h3>Ponte en contacto conmigo</h3>
+					<p className="availability">Disponible para trabajo remoto</p>
+					<label htmlFor="contact-name">Nombre</label>
+					<input
+						id="contact-name"
+						name="name"
+						type="text"
+						autoComplete="name"
+						placeholder="Tu nombre"
+						value={form.name}
+						onChange={handleChange}
+						required
+					/>
+					<label htmlFor="contact-email">Email</label>
+					<input
+						id="contact-email"
+						name="email"
+						type="email"
+						autoComplete="email"
+						placeholder="tu-email@ejemplo.com"
+						value={form.email}
+						onChange={handleChange}
+						required
+					/>
+					<label htmlFor="contact-message">Mensaje</label>
+					<textarea
+						id="contact-message"
+						name="message"
+						rows="4"
+						placeholder="Escribe tu mensaje..."
+						value={form.message}
+						onChange={handleChange}
+						required
+					/>
+					<button className="contact-submit" type="submit">
+						Enviar mensaje
+					</button>
 				</form>
 			</div>
 
-			{/* MODAL */}
 			<div
 				className="modal fade"
 				id="dialogo-mensaje"
 				tabIndex="-1"
+				aria-labelledby="dialogo-titulo"
 				aria-hidden="true"
 			>
-				<div className="modal-dialog">
-					<div className="modal-content">
+				<div className="modal-dialog modal-dialog-centered">
+					<div className="modal-content contact-modal">
 						<div className="modal-header">
-							<h5 className="modal-title">Mensaje</h5>
+							<h2 className="modal-title" id="dialogo-titulo">Mensaje</h2>
 							<button
 								type="button"
 								className="btn-close"
 								data-bs-dismiss="modal"
-							></button>
+								aria-label="Cerrar"
+							/>
 						</div>
-						<div className="modal-body">Pronto responderemos su mensaje.</div>
-						<div className="modal-footer">
-							<button
-								type="button"
-								className="btn btn-secondary"
-								data-bs-dismiss="modal"
-							>
-								Cerrar
-							</button>
-						</div>
+						<div className="modal-body">{mensajeModal}</div>
 					</div>
 				</div>
 			</div>
-		</main>
-    </div>
+		</section>
 	);
 };

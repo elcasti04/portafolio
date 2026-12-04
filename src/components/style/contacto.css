@@ -1,228 +1,208 @@
-/* ===== CONTENEDOR ===== */
-#contacto .contacto-section {
-  padding: 4rem 1.5rem;
-  background-color: #0f172a;
+.contact-section {
+	padding: 3.5rem 1.5rem;
+	background: var(--ivory);
+	color: var(--navy);
 }
 
-/* ===== TÍTULO ===== */
-#contacto h2 {
-  font-size: clamp(2rem, 3vw, 2.6rem);
-  font-weight: 700;
-  color: var(--heading);
-  letter-spacing: -0.02em;
+.contact-container {
+	width: min(100%, 820px);
+	margin: 0 auto;
 }
 
-/* ===== BOTONES DE CONTACTO ===== */
-#contacto .btn-outline-primary {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 999px;
-  padding: 0.6rem 1.2rem;
-  font-weight: 500;
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  color: var(--gold);
-  background: transparent;
-  transition: all 0.25s ease;
+.contact-section .section-title {
+	margin-bottom: 1.4rem;
 }
 
-#contacto .btn-outline-primary:hover {
-  background: rgba(212, 175, 55, 0.12);
-  transform: translateY(-2px);
+.contact-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+	margin: 0 0 1.5rem;
+	padding: 0;
+	list-style: none;
 }
 
-/* ===== FORMULARIO ===== */
-#contacto form {
-  background: rgba(8, 13, 24, 0.92);
-  border-radius: 1.3rem;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+.contact-link {
+	display: inline-flex;
+	min-height: 42px;
+	align-items: center;
+	gap: 0.55rem;
+	padding: 0.55rem 1rem;
+	border: 1px solid var(--border-strong);
+	border-radius: 999px;
+	color: var(--navy);
+	font-size: 0.9rem;
+	text-decoration: none;
+	transition:
+		background-color 180ms ease,
+		transform 180ms ease;
 }
 
-/* ===== INPUTS ===== */
-#contacto .form-control {
-  background: rgba(5, 8, 18, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: var(--text);
-  border-radius: 0.6rem;
-  padding: 0.75rem 1rem;
+.contact-link svg {
+	color: var(--gold);
 }
 
-#contacto .form-control::placeholder {
-  color: var(--text-muted);
+.contact-link:hover {
+	transform: translateY(-2px);
+	background: var(--gold-soft);
+	color: var(--navy);
 }
 
-#contacto .form-control:focus {
-  border-color: rgba(212, 175, 55, 0.5);
-  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
-  background: rgba(7, 11, 18, 0.95);
-  color: var(--text);
+.contact-form {
+	display: grid;
+	gap: 0.55rem;
+	padding: clamp(1.25rem, 4vw, 2rem);
+	border: 1px solid var(--border);
+	border-radius: 18px;
+	background: rgba(23, 45, 77, 0.035);
+	box-shadow: var(--shadow);
 }
 
-/* ===== LABELS ===== */
-#contacto .form-label strong {
-  color: var(--gold);
-  font-weight: 500;
+.contact-form h3 {
+	margin: 0;
+	color: var(--navy);
+	font-family: var(--serif);
+	font-size: 1.45rem;
+	text-align: center;
 }
 
-/* ===== BOTÓN ENVIAR ===== */
-#contacto .btn-primary {
-  border-radius: 999px;
-  background: linear-gradient(135deg, #0f2a5a, #102b65);
-  border: none;
-  color: var(--gold);
-  font-weight: 600;
-  box-shadow: 0 10px 25px rgba(16, 43, 101, 0.35);
-  transition: all 0.25s ease;
+.availability {
+	margin: -0.3rem 0 0.6rem;
+	color: var(--gold);
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-align: center;
 }
 
-#contacto .btn-primary:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, #2b4bad, #0e2b63);
-  color: #fff;
+.contact-form label {
+	margin-top: 0.35rem;
+	color: var(--navy);
+	font-size: 0.88rem;
+	font-weight: 600;
 }
 
-/* ===== MODAL ===== */
-#contacto .modal-content {
-  background: rgba(6, 11, 22, 0.98);
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--text);
+.contact-form input,
+.contact-form textarea {
+	width: 100%;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--ivory);
+	color: var(--navy);
+	padding: 0.7rem 0.85rem;
 }
 
-#contacto .modal-title {
-  color: var(--gold);
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+	color: rgba(23, 45, 77, 0.58);
 }
 
-#contacto .modal-body {
-  color: var(--text-muted);
+.contact-form input:focus,
+.contact-form textarea:focus {
+	border-color: var(--gold);
+	outline: 2px solid rgba(181, 138, 69, 0.18);
 }
 
-#contacto .btn-secondary {
-  border-radius: 999px;
+.contact-form textarea {
+	resize: vertical;
 }
 
-/* ===== ICONOS ===== */
-#contacto img {
-  filter: brightness(0.9);
+.contact-submit {
+	min-height: 44px;
+	margin-top: 0.65rem;
+	border: 1px solid var(--gold);
+	border-radius: 999px;
+	background: var(--gold);
+	color: var(--navy);
+	font-weight: 700;
+	cursor: pointer;
+	transition:
+		background-color 180ms ease,
+		transform 180ms ease;
 }
 
-/* ===========================
-   LIGHT MODE
-=========================== */
-
-.light-mode #contacto .contacto-section {
-  background: #fff;
+.contact-submit:hover {
+	transform: translateY(-2px);
+	background: var(--navy);
+	color: var(--ivory);
 }
 
-.light-mode #contacto .btn-outline-primary {
-  border: 1px solid var(--gold);
-  color: var(--gold);
+.contact-modal {
+	border: 1px solid var(--border-strong);
+	background: var(--ivory);
+	color: var(--navy);
 }
 
-.light-mode #contacto .btn-outline-primary:hover {
-  background: rgba(184, 150, 46, 0.12);
+.contact-modal .modal-title {
+	color: var(--navy);
+	font-family: var(--serif);
 }
 
-.light-mode #contacto form {
-  background: #fff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: var(--shadow);
+.contact-modal .modal-body {
+	color: var(--text-muted);
 }
 
-.light-mode #contacto .form-control {
-  background: #f8fafc;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  color: var(--text);
+.light-mode .contact-section {
+	background: var(--navy);
+	color: var(--ivory);
 }
 
-.light-mode #contacto .form-control::placeholder {
-  color: var(--text-muted);
+.light-mode .contact-form {
+	border-color: var(--border);
+	background: var(--surface);
 }
 
-
-.light-mode #contacto .form-control:focus {
-  background: #fff;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 0.2rem rgba(184, 150, 46, 0.15);
+.light-mode .contact-form h3,
+.light-mode .contact-form label,
+.light-mode .contact-link {
+	color: var(--ivory);
 }
 
-.light-mode #contacto .btn-primary {
-  background: var(--heading);
-  color: #fff;
-  box-shadow: var(--shadow);
+.light-mode .contact-link:hover {
+	color: var(--ivory);
 }
 
-.light-mode #contacto .btn-primary:hover {
-  background: var(--gold);
-  color: #fff;
+.light-mode .contact-form input,
+.light-mode .contact-form textarea {
+	border-color: var(--border);
+	background: rgba(244, 241, 234, 0.08);
+	color: var(--ivory);
 }
 
-.light-mode #contacto .modal-content {
-  background: #fff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: var(--shadow);
+.light-mode .contact-form input::placeholder,
+.light-mode .contact-form textarea::placeholder {
+	color: rgba(244, 241, 234, 0.6);
 }
 
-.light-mode #contacto .modal-title {
-  color: var(--gold);
+.light-mode .contact-modal {
+	background: var(--navy);
+	color: var(--ivory);
 }
 
-.light-mode #contacto .modal-body {
-  color: var(--text);
+.light-mode .contact-modal .modal-title,
+.light-mode .contact-modal .modal-body {
+	color: var(--ivory);
 }
 
-.light-mode #contacto img {
-  filter: none;
+@media (max-width: 600px) {
+	.contact-section {
+		padding: 2.8rem 1rem;
+	}
+
+	.contact-links {
+		gap: 0.55rem;
+	}
+
+	.contact-link {
+		min-height: 40px;
+		padding: 0.5rem 0.75rem;
+		font-size: 0.82rem;
+	}
 }
 
-/* ===========================
-   RESPONSIVE
-=========================== */
-
-@media (max-width: 992px) {
-  #contacto .contacto-section {
-    padding: 3rem 2rem;
-  }
-
-  #contacto form {
-    padding: 2rem !important;
-  }
-}
-
-@media (max-width: 768px) {
-  #contacto .contacto-section {
-    padding: 3rem 1rem;
-  }
-
-  #contacto form {
-    padding: 1.5rem !important;
-  }
-
-  #contacto .btn-outline-primary,
-  #contacto .btn-primary {
-    width: 100%;
-    justify-content: center;
-  }
-
-  #contacto .btn-outline-primary {
-    font-size: 0.9rem;
-  }
-}
-
-@media (max-width: 480px) {
-  #contacto h2 {
-    font-size: 1.8rem;
-  }
-
-  #contacto .form-control {
-    font-size: 0.9rem;
-    padding: 0.65rem 0.85rem;
-  }
-
-  #contacto .btn-outline-primary,
-  #contacto .btn-primary {
-    font-size: 0.9rem;
-    padding: 0.75rem 1rem;
-  }
+@media (prefers-reduced-motion: reduce) {
+	.contact-link,
+	.contact-submit {
+		transition: none;
+	}
 }

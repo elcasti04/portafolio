@@ -1,217 +1,200 @@
-/* ===== CONTENEDOR ===== */
-#proyectos .proyectos {
-	padding: 4rem 1.5rem;
-	background-color: #0f172a;
+.projects-section {
+	padding: 0.6rem 2rem 1.8rem;
+	background: var(--ivory);
+	color: var(--navy);
 }
 
-/* ===== TÍTULO ===== */
-#proyectos h2 {
-	font-size: clamp(2rem, 3vw, 2.6rem);
-	font-weight: 700;
-	color: var(--heading);
-	margin-bottom: 1.5rem;
-	letter-spacing: -0.02em;
+.projects-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
 }
 
-/* ===== DESCRIPCIÓN ===== */
-#proyectos p {
-	color: #fff;
-	max-width: 700px;
-	margin: 0 auto;
-	line-height: 1.7;
-	font-size: 0.95rem;
+.project-card {
+	display: grid;
+	min-height: 142px;
+	grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+	overflow: hidden;
+	border: 1px solid rgba(23, 45, 77, 0.1);
+	border-radius: 14px;
+	background: rgba(244, 241, 234, 0.9);
+	box-shadow: 0 7px 18px rgba(23, 45, 77, 0.09);
+	transition:
+		transform 200ms ease,
+		box-shadow 200ms ease,
+		border-color 200ms ease;
 }
 
-/* ===== CARD PRINCIPAL ===== */
-#proyectos .card {
-	background: rgba(8, 13, 24, 0.92);
-	border-radius: 1.5rem;
-	border: 1px solid rgba(255, 255, 255, 0.06);
-	padding: 1.5rem;
-	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-	transition: all 0.3s ease;
-}
-
-/* ===== HOVER CARD ===== */
-#proyectos .card:hover {
+.project-card:hover {
 	transform: translateY(-4px);
-	box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+	border-color: rgba(181, 138, 69, 0.5);
+	box-shadow: 0 14px 28px rgba(23, 45, 77, 0.14);
 }
 
-/* ===== IMAGEN ===== */
-#proyectos #img-proyect {
+.project-image {
+	position: relative;
+	min-height: 142px;
+	overflow: hidden;
+	background: var(--navy);
+}
+
+.project-image img {
 	width: 100%;
-	height: 320px;
+	height: 100%;
+	min-height: 142px;
 	object-fit: cover;
-	border-radius: 1rem;
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+	transition: transform 350ms ease;
 }
 
-/* ===== TÍTULO PROYECTO ===== */
-#proyectos .card-title {
+.project-card:hover .project-image img {
+	transform: scale(1.04);
+}
+
+.project-image-placeholder {
+	display: flex;
+	height: 100%;
+	min-height: 142px;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55rem;
+	background:
+		radial-gradient(circle at 50% 45%, rgba(181, 138, 69, 0.2), transparent 35%),
+		var(--navy);
 	color: var(--gold);
-	margin-top: 0.5rem;
-	font-size: 1.2rem;
 }
 
-/* ===== TEXTO ===== */
-#proyectos .card-text {
-	color: #fff;
-	font-size: 1rem;
-	line-height: 1.6;
+.project-image-placeholder svg {
+	width: 2rem;
+	height: 2rem;
 }
 
-/* ===== BOTONES ===== */
-#proyectos .btn {
+.project-image-placeholder span {
+	color: var(--ivory);
+	font-family: var(--serif);
+	font-size: 0.72rem;
+}
+
+.project-content {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 0.75rem;
+}
+
+.project-content h3 {
+	margin: 0 0 0.35rem;
+	color: var(--navy);
+	font-family: var(--serif);
+	font-size: 0.98rem;
+	font-weight: 700;
+}
+
+.project-content p {
+	margin: 0 0 0.55rem;
+	color: rgba(23, 45, 77, 0.88);
+	font-family: var(--serif);
+	font-size: 0.76rem;
+	line-height: 1.35;
+}
+
+.project-button {
+	display: inline-flex;
+	min-height: 28px;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.35rem 0.75rem;
+	border: 1px solid var(--gold);
 	border-radius: 999px;
-	font-weight: 500;
-	transition: all 0.25s ease;
-}
-
-#proyectos .btn:hover {
-	transform: translateY(-2px);
-}
-
-/* ===== CONTENEDOR BOTONES ===== */
-#proyectos .d-flex.gap-2 {
-	margin-top: 0.8rem;
-}
-
-/* ===== BOTONES NAVEGACIÓN ===== */
-#proyectos .btn-dark {
-	background: rgba(20, 25, 40, 0.9);
-	border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-#proyectos .btn-dark:hover {
-	background: #0e2b63;
-}
-
-/* ===== CONTENEDOR FLECHAS ===== */
-#proyectos .d-flex.gap-4 {
-	margin-top: 1rem;
-}
-
-/* ===== HR ===== */
-#proyectos hr {
-	width: 80px;
-	height: 3px;
-	margin: 3rem auto 0;
-	border: none;
-	background: linear-gradient(90deg, var(--gold), transparent);
-	opacity: 0.8;
-}
-
-/* ===========================
-   LIGHT MODE
-=========================== */
-
-.light-mode #proyectos .proyectos {
-	background: #fff;
-}
-
-.light-mode #proyectos p {
-	color: var(--text);
-}
-
-.light-mode #proyectos .card {
-	background: #fff;
-	border: 1px solid rgba(15, 23, 42, 0.08);
-	box-shadow: var(--shadow);
-}
-
-.light-mode #proyectos .card:hover {
-	transform: translateY(-4px);
-	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
-}
-
-.light-mode #proyectos #img-proyect {
-	box-shadow: var(--shadow);
-}
-
-.light-mode #proyectos .card-title {
-	color: var(--gold);
-}
-
-.light-mode #proyectos .card-text {
-	color: var(--text);
-}
-
-.light-mode #proyectos .btn-dark {
-	background: var(--heading);
-	border: none;
-	color: #fff;
-}
-
-.light-mode #proyectos .btn-dark:hover {
 	background: var(--gold);
-	color: #fff;
+	color: var(--navy);
+	font-family: var(--serif);
+	font-size: 0.73rem;
+	font-weight: 600;
+	line-height: 1.1;
+	text-decoration: none;
+	transition:
+		background-color 180ms ease,
+		transform 180ms ease;
 }
 
-.light-mode #proyectos hr {
-	background: linear-gradient(90deg, var(--gold), transparent);
+.project-button:hover {
+	transform: translateY(-1px);
+	background: var(--ivory);
+	color: var(--navy);
 }
 
-/* ===========================
-   RESPONSIVE
-=========================== */
+.project-button.is-unavailable {
+	cursor: not-allowed;
+	opacity: 0.78;
+}
 
-@media (max-width: 992px) {
-	#proyectos .card {
-		padding: 1.2rem;
-	}
+.project-button:disabled {
+	cursor: not-allowed;
+}
 
-	#proyectos #img-proyect {
-		height: 260px;
+.light-mode .projects-section {
+	background: var(--navy);
+	color: var(--ivory);
+}
+
+.light-mode .project-card {
+	border-color: rgba(244, 241, 234, 0.15);
+	background: rgba(244, 241, 234, 0.07);
+}
+
+.light-mode .project-content h3,
+.light-mode .project-content p {
+	color: var(--ivory);
+}
+
+@media (max-width: 1080px) {
+	.projects-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
-@media (max-width: 768px) {
-	#proyectos .proyectos {
-		padding: 3rem 1rem;
+@media (max-width: 700px) {
+	.projects-section {
+		padding: 0.6rem 1rem 2rem;
 	}
 
-	#proyectos #img-proyect {
-		height: 200px;
+	.projects-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.85rem;
 	}
 
-	#proyectos .card {
-		padding: 1rem;
+	.project-card {
+		min-height: 154px;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
 	}
 
-	#proyectos .card-title {
-		font-size: 1.1rem;
+	.project-image,
+	.project-image img,
+	.project-image-placeholder {
+		min-height: 154px;
+	}
+}
+
+@media (max-width: 390px) {
+	.project-content {
+		padding: 0.6rem;
 	}
 
-	#proyectos .card-text {
+	.project-content h3 {
 		font-size: 0.9rem;
 	}
 
-	#proyectos .d-flex.gap-2,
-	#proyectos .d-flex.gap-4 {
-		flex-wrap: wrap;
-		justify-content: center;
+	.project-content p {
+		font-size: 0.7rem;
 	}
 }
 
-@media (max-width: 480px) {
-	#proyectos .proyectos {
-		padding: 2rem 1rem;
-	}
-
-	#proyectos #img-proyect {
-		height: 170px;
-	}
-
-	#proyectos .btn {
-		width: 100%;
-	}
-
-	#proyectos .card-title {
-		font-size: 1rem;
-	}
-
-	#proyectos .card-text {
-		font-size: 0.85rem;
+@media (prefers-reduced-motion: reduce) {
+	.project-card,
+	.project-image img,
+	.project-button {
+		transition: none;
 	}
 }

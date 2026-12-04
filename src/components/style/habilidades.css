@@ -1,331 +1,132 @@
-/* ==========================================
-   HABILIDADES
-========================================== */
-
-#habilidades .habilidades{
-    padding:5rem 1.5rem;
-    background:linear-gradient(180deg,#0f172a 0%,#111827 100%);
+.skills-section {
+	padding: 0.3rem 2rem 1.4rem;
+	background: var(--ivory);
+	color: var(--navy);
 }
 
-/*==========================================
-TITULO
-==========================================*/
-
-#habilidades h2{
-    font-size:clamp(2.2rem,4vw,3rem);
-    font-weight:700;
-    color:var(--heading);
-    margin-bottom:3rem;
-    letter-spacing:-.02em;
+.section-container {
+	width: min(100%, 1280px);
+	margin: 0 auto;
 }
 
-/*==========================================
-SUBTITULOS
-==========================================*/
-
-#habilidades h3{
-    color:var(--gold);
-    margin-bottom:2rem;
-    font-weight:600;
+.section-title {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1.25rem;
+	margin: 0 auto 1.15rem;
+	color: var(--navy);
+	font-family: var(--serif);
+	font-size: clamp(1.7rem, 3vw, 2.2rem);
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
 }
 
-/*==========================================
-LISTA
-==========================================*/
-
-#habilidades ul{
-    padding:0;
+.section-title span {
+	color: var(--gold);
 }
 
-/*==========================================
-CARDS
-==========================================*/
-
-#habilidades .card{
-
-    background:rgba(17,24,39,.75);
-
-    backdrop-filter:blur(12px);
-
-    border:1px solid rgba(255,255,255,.08);
-
-    border-radius:20px;
-
-    padding:1.5rem;
-
-    text-align:center;
-
-    transition:.35s;
-
-    box-shadow:0 15px 40px rgba(0,0,0,.35);
-
-    overflow:hidden;
-
+.section-title::before,
+.section-title::after {
+	width: clamp(48px, 13vw, 145px);
+	height: 1px;
+	background: var(--gold);
+	content: '';
 }
 
-#habilidades .card:hover{
-
-    transform:translateY(-8px);
-
-    border-color:rgba(184,150,46,.35);
-
-    box-shadow:
-    0 25px 60px rgba(0,0,0,.45);
-
+.skills-grid {
+	display: grid;
+	grid-template-columns: repeat(10, minmax(0, 1fr));
+	gap: 0.85rem;
 }
 
-/*==========================================
-ICONOS
-==========================================*/
-
-#habilidades .card img{
-
-    width:70px;
-
-    height:70px;
-
-    object-fit:contain;
-
-    background:#fff;
-
-    border-radius:14px;
-
-    padding:12px;
-
-    transition:.35s;
-
+.skill-card {
+	display: flex;
+	min-height: 92px;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	border: 1px solid rgba(23, 45, 77, 0.08);
+	border-radius: 14px;
+	background: rgba(244, 241, 234, 0.52);
+	box-shadow: 0 5px 15px rgba(23, 45, 77, 0.04);
+	transition:
+		transform 180ms ease,
+		border-color 180ms ease,
+		box-shadow 180ms ease;
 }
 
-#habilidades .card:hover img{
-
-    transform:scale(1.08);
-
+.skill-card:hover {
+	transform: translateY(-4px);
+	border-color: rgba(181, 138, 69, 0.5);
+	box-shadow: 0 11px 22px rgba(23, 45, 77, 0.1);
 }
 
-/*==========================================
-TITULO CARD
-==========================================*/
-
-#habilidades .card-title{
-
-    color:var(--gold);
-
-    font-size:1.1rem;
-
-    font-weight:600;
-
-    margin-top:1rem;
-
+.skill-icon {
+	width: 2rem;
+	height: 2rem;
+	color: var(--navy);
 }
 
-/*==========================================
-DESCRIPCION
-==========================================*/
-
-#habilidades .card-text{
-
-    color:var(--text-muted);
-
-    line-height:1.7;
-
-    font-size:.9rem;
-
+.skill-card h3 {
+	margin: 0;
+	color: var(--navy);
+	font-family: var(--serif);
+	font-size: 0.86rem;
+	font-weight: 500;
+	text-align: center;
 }
 
-/*==========================================
-HABILIDADES BLANDAS
-==========================================*/
-
-#habilidades .hb{
-
-    display:inline-flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    padding:.75rem 1.2rem;
-
-    border-radius:999px;
-
-    background:rgba(184,150,46,.08);
-
-    border:1px solid rgba(184,150,46,.3);
-
-    color:var(--gold);
-
-    font-weight:500;
-
-    transition:.3s;
-
+.light-mode .skills-section {
+	background: var(--navy);
+	color: var(--ivory);
 }
 
-#habilidades .hb:hover{
-
-    background:rgba(184,150,46,.18);
-
-    transform:translateY(-3px);
-
+.light-mode .section-title,
+.light-mode .skill-card h3 {
+	color: var(--ivory);
 }
 
-/*==========================================
-HR
-==========================================*/
-
-#habilidades hr{
-
-    width:80px;
-
-    height:3px;
-
-    margin:4rem auto 0;
-
-    border:none;
-
-    background:
-    linear-gradient(
-        90deg,
-        var(--gold),
-        transparent
-    );
-
+.light-mode .skill-card {
+	border-color: rgba(244, 241, 234, 0.15);
+	background: rgba(244, 241, 234, 0.06);
 }
 
-/*==========================================
-LIGHT MODE
-==========================================*/
-
-.light-mode #habilidades .habilidades{
-
-    background:#f8fafc;
-
+.light-mode .skill-icon {
+	color: var(--gold);
 }
 
-.light-mode #habilidades .card{
-
-    background:#fff;
-
-    border:1px solid rgba(15,23,42,.08);
-
-    box-shadow:var(--shadow);
-
+@media (max-width: 1080px) {
+	.skills-grid {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
 }
 
-.light-mode #habilidades .card:hover{
+@media (max-width: 620px) {
+	.skills-section {
+		padding: 0.7rem 1rem 1.5rem;
+	}
 
-    transform:translateY(-8px);
+	.skills-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.65rem;
+	}
 
-    box-shadow:0 20px 45px rgba(0,0,0,.12);
-
+	.skill-card {
+		min-height: 88px;
+	}
 }
 
-.light-mode #habilidades .card img{
-
-    background:#ffffff;
-
+@media (max-width: 390px) {
+	.skills-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
-.light-mode #habilidades .card-title{
-
-    color:var(--gold);
-
-}
-
-.light-mode #habilidades .card-text{
-
-    color:var(--text-muted);
-
-}
-
-.light-mode #habilidades .hb{
-
-    background:rgba(184,150,46,.12);
-
-    border:1px solid rgba(184,150,46,.35);
-
-}
-
-.light-mode #habilidades .hb:hover{
-
-    background:rgba(184,150,46,.2);
-
-}
-
-.light-mode #habilidades hr{
-
-    background:
-    linear-gradient(
-        90deg,
-        var(--gold),
-        transparent
-    );
-
-}
-
-/*==========================================
-RESPONSIVE
-==========================================*/
-
-@media(max-width:992px){
-
-    #habilidades .card{
-
-        padding:1.3rem;
-
-    }
-
-}
-
-@media(max-width:768px){
-
-    #habilidades .habilidades{
-
-        padding:4rem 1rem;
-
-    }
-
-    #habilidades .card{
-
-        padding:1.2rem;
-
-    }
-
-    #habilidades .card img{
-
-        width:60px;
-
-        height:60px;
-
-    }
-
-    #habilidades .card-text{
-
-        font-size:.85rem;
-
-    }
-
-}
-
-@media(max-width:480px){
-
-    #habilidades .card{
-
-        padding:1rem;
-
-    }
-
-    #habilidades .card-title{
-
-        font-size:1rem;
-
-    }
-
-    #habilidades .card img{
-
-        width:55px;
-
-        height:55px;
-
-    }
-
+@media (prefers-reduced-motion: reduce) {
+	.skill-card {
+		transition: none;
+	}
 }

@@ -16,7 +16,7 @@
 
     padding:5rem 2rem;
 
-    background:linear-gradient(180deg,#0f172a 0%,#111827 100%);
+    background:var(--bg);
 
 }
 
@@ -34,15 +34,15 @@ CARD
 
     border-radius:22px;
 
-    background:rgba(17,24,39,.75);
+    background:var(--surface);
 
     backdrop-filter:blur(12px);
 
-    border:1px solid rgba(255,255,255,.08);
+    border:1px solid var(--border);
 
     transition:.35s;
 
-    box-shadow:0 20px 45px rgba(0,0,0,.35);
+    box-shadow:var(--shadow);
 
 }
 
@@ -50,9 +50,9 @@ CARD
 
     transform:translateY(-10px);
 
-    border-color:rgba(184,150,46,.35);
+    border-color:var(--border-strong);
 
-    box-shadow:0 30px 60px rgba(0,0,0,.45);
+    box-shadow:var(--shadow-strong);
 
 }
 
@@ -72,7 +72,7 @@ ICONO
 
     border-radius:18px;
 
-    background:#fff;
+    background:var(--ivory);
 
     margin-bottom:1.2rem;
 
@@ -124,15 +124,15 @@ LIGHT MODE
 
 .light-mode .estadisticas{
 
-    background:#f8fafc;
+    background:var(--bg);
 
 }
 
 .light-mode .estadisticas .estadistica{
 
-    background:#fff;
+    background:var(--surface);
 
-    border:1px solid rgba(15,23,42,.08);
+    border:1px solid var(--border);
 
     box-shadow:var(--shadow);
 
@@ -140,7 +140,7 @@ LIGHT MODE
 
 .light-mode .estadisticas .estadistica:hover{
 
-    box-shadow:0 20px 45px rgba(0,0,0,.12);
+    box-shadow:var(--shadow);
 
 }
 
@@ -158,9 +158,9 @@ LIGHT MODE
 
 .light-mode .estadisticas img{
 
-    background:#ffffff;
+    background:var(--ivory);
 
-    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    box-shadow:var(--shadow);
 
 }
 

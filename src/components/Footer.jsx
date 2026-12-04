@@ -1,49 +1,49 @@
-import "./style/footer.css";
+import { createElement } from 'react';
+import { FaEnvelope, FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
+import './style/footer.css';
 
-export const Footer = () => {
-	return (
-		<footer className="site-footer">
+const socialLinks = [
+	{
+		label: 'GitHub',
+		href: 'https://github.com/elcasti04',
+		Icon: FaGithub,
+	},
+	{
+		label: 'LinkedIn',
+		href: 'https://www.linkedin.com/in/andres-castro-b64271255/',
+		Icon: FaLinkedin,
+	},
+	{
+		label: 'Correo electrónico',
+		href: 'mailto:andresppemma@gmail.com',
+		Icon: FaEnvelope,
+	},
+];
 
-			<div className="footer-container">
-
-				<div className="footer-logo">
-					<img src="/img/logo2.png" alt="Andrés Arturo Castro" />
-					<h3>Andrés Arturo Castro</h3>
-					<p>Full Stack Web Developer</p>
-				</div>
-
-				<div className="footer-links">
-					<h4>Enlaces</h4>
-
-					<a href="#inicio">Inicio</a>
-					<a href="#acerca-de-mi">Acerca de mí</a>
-					<a href="#habilidades">Habilidades</a>
-					<a href="#proyectos">Proyectos</a>
-					<a href="#contacto">Contacto</a>
-				</div>
-
-				<div className="footer-contacto">
-					<h4>Contacto</h4>
-
-					<p>📧 andresppemma@gmail.com</p>
-					<p>📱 +57 312 774 3932</p>
-					<p>📍 Colombia</p>
-				</div>
-
+export const Footer = () => (
+	<footer className="site-footer">
+		<div className="footer-content">
+			<div className="footer-socials" aria-label="Redes y contacto">
+				{socialLinks.map(({ label, href, Icon }) => (
+					<a
+						key={label}
+						href={href}
+						aria-label={label}
+						target={href.startsWith('http') ? '_blank' : undefined}
+						rel={href.startsWith('http') ? 'noreferrer' : undefined}
+					>
+						{createElement(Icon, { 'aria-hidden': true })}
+					</a>
+				))}
 			</div>
-
-			<hr />
-
-			<div className="footer-copy">
-				<p>
-					© 2026 Andrés Arturo Castro Orozco · Todos los derechos reservados.
-				</p>
-
-				<p>
-					Desarrollado con React y JSX.
-				</p>
-			</div>
-
-		</footer>
-	);
-};
+			<span className="footer-divider" aria-hidden="true" />
+			<p className="footer-thanks">Gracias por visitar mi portafolio</p>
+			<span className="footer-divider" aria-hidden="true" />
+			<p className="footer-location">
+				<FaMapMarkerAlt aria-hidden="true" />
+				San Pedro(Sucre), Colombia
+			</p>
+		</div>
+		<p className="footer-copy">© 2026 Andrés Castro</p>
+	</footer>
+);

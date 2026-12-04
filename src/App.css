@@ -1,8 +1,41 @@
-.light-mode {
-  --text: #1a1a1a;
-  --text-muted: #555;
-  --heading: #0f172a;
-  --gold: #b8962e;
-  --text-strong: #000;
-  --shadow: 0 10px 30px rgba(0,0,0,0.1);
+.portfolio-main {
+	min-height: 100vh;
+	background: var(--bg);
+}
+
+.supporting-sections {
+	background: var(--ivory);
+}
+
+.light-mode .supporting-sections {
+	background: var(--navy);
+}
+
+.supporting-sections > * {
+	scroll-margin-top: 84px;
+}
+
+.reveal {
+	opacity: 0;
+	transform: translateY(18px);
+	transition:
+		opacity 550ms ease,
+		transform 550ms ease;
+}
+
+.reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
 }
