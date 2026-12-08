@@ -259,20 +259,29 @@
 
 /* Responsive */
 @media (max-width: 600px) {
-    .seccion-opiniones {
-        margin: 35px 15px;
-        padding: 25px 18px;
-    }
+  .seccion-opiniones {
+    margin: 35px 15px;
+    padding: 25px 18px;
+  }
 
-    .encabezado-opiniones h2 {
-        font-size: 23px;
-    }
+  .encabezado-opiniones h2 {
+    font-size: 23px;
+  }
 
-    .circulos-calificacion {
-        gap: 15px;
-    }
+  .circulos-calificacion {
+    gap: 15px;
+  }
+
+  /* Una sola columna en teléfonos */
+  .con-opiniones {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .con-opiniones:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
 }
-
 
 @media (max-width: 480px) {
   .opiniones {
