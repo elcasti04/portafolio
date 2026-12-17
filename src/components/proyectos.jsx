@@ -8,6 +8,8 @@ export const Proyectos = () => {
 
 
 const [proyecto, setProyecto] = useState([])
+const [loading, setLoading] = useState(true)
+const [cargando, setCargando] = useState(2)
 
 const proyectos = [
 	{
@@ -135,12 +137,31 @@ useEffect(() => {
 		}
 
 		respuesta()
+
 	} catch (error) {
 		console.error(error)
+	} finally {
+		setLoading(false)
 	}
 }, [])
 
+
+useEffect(() => {
+    if (!loading || cargando >= 99) return;
+
+    const temporizador = setTimeout(() => {
+        setCargando(prev => prev + 1);
+    }, 10);
+
+    return () => clearTimeout(temporizador);
+}, [loading, cargando]);
+
+if(loading){
 	return (
+		<h2>. . .{cargando}%</h2>
+	)
+}
+return (
 	<section id="proyectos" className="projects-section">
 		<div className="section-container">
 			<h2 className="section-title reveal">
