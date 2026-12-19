@@ -252,7 +252,6 @@
 
 /* Corrección de visibilidad en teléfonos */
 @media (max-width: 700px) {
-	.projects-section .project-card.reveal,
 	.projects-section .project-card {
 		opacity: 1 !important;
 		visibility: visible !important;
@@ -273,47 +272,47 @@
 }
 
 .projects-loading {
-    min-height: 60vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    color: white;
-    padding: 30px 20px;
+	min-height: 60vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 15px;
+	color: white;
+	padding: 30px 20px;
 }
 
 .loading-spinner {
-    width: 50px;
-    height: 50px;
-    border: 4px solid #333;
-    border-top-color: #e50914;
-    border-radius: 50%;
-    animation: girar 0.8s linear infinite;
+	width: 50px;
+	height: 50px;
+	border: 4px solid #333;
+	border-top-color: #e50914;
+	border-radius: 50%;
+	animation: girar 0.8s linear infinite;
 }
 
 .projects-loading h2 {
-    font-size: 22px;
+	font-size: 22px;
 }
 
 .projects-loading p {
-    color: #e50914;
-    font-weight: bold;
+	color: #e50914;
+	font-weight: bold;
 }
 
 .loading-progress {
-    width: 220px;
-    height: 6px;
-    background: #333;
-    border-radius: 10px;
-    overflow: hidden;
+	width: 220px;
+	height: 6px;
+	background: #333;
+	border-radius: 10px;
+	overflow: hidden;
 }
 
 .loading-progress-bar {
-    height: 100%;
-    background: #e50914;
-    border-radius: 10px;
-    transition: width 0.2s ease;
+	height: 100%;
+	background: #e50914;
+	border-radius: 10px;
+	transition: width 0.2s ease;
 }
 
 .projects-error {
@@ -323,7 +322,7 @@
 }
 
 @keyframes girar {
-    to {
-        transform: rotate(360deg);
-    }
+	to {
+		transform: rotate(360deg);
+	}
 }

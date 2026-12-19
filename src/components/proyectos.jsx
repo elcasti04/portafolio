@@ -150,7 +150,6 @@ export const Proyectos = () => {
                 if (activo) {
                     setError('No se pudieron cargar los proyectos.');
                 }
-
             } finally {
                 if (activo) {
                     setCargando(100);
@@ -201,7 +200,7 @@ export const Proyectos = () => {
         <section id="proyectos" className="projects-section">
             <div className="section-container">
 
-                <h2 className="section-title reveal">
+                <h2 className="section-title">
                     Mis <span>Proyectos</span>
                 </h2>
 
@@ -212,7 +211,7 @@ export const Proyectos = () => {
                 <div className="projects-grid">
 
                     {proyectos.map(({ nombre, descripcion, imagen, alt, enlace }) => (
-                        <article className="project-card reveal" key={nombre}>
+                        <article className="project-card" key={nombre}>
 
                             <div className={`project-image${imagen ? '' : ' is-placeholder'}`}>
                                 {imagen ? (
@@ -266,7 +265,7 @@ export const Proyectos = () => {
                     {proyecto
                         .filter(proyecto => proyecto.tipo === 'laboral')
                         .map(({ id, nombre, descripcion, img, enlace }) => (
-                            <article className="project-card reveal" key={id}>
+                            <article className="project-card" key={id}>
 
                                 <div className={`project-image${img ? '' : ' is-placeholder'}`}>
                                     {img ? (
@@ -316,7 +315,7 @@ export const Proyectos = () => {
                 <div className="projects-grid">
 
                     {proyectosP.map(({ nombre, descripcion, imagen, alt, enlace }) => (
-                        <article className="project-card reveal" key={nombre}>
+                        <article className="project-card" key={nombre}>
 
                             <div className={`project-image${imagen ? '' : ' is-placeholder'}`}>
                                 {imagen ? (
@@ -370,7 +369,7 @@ export const Proyectos = () => {
                     {proyecto
                         .filter(proyecto => proyecto.tipo === 'personal')
                         .map(({ id, nombre, descripcion, img, enlace }) => (
-                            <article className="project-card reveal" key={id}>
+                            <article className="project-card" key={id}>
 
                                 <div className={`project-image${img ? '' : ' is-placeholder'}`}>
                                     {img ? (
